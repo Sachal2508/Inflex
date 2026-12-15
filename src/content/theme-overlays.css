@@ -1,0 +1,370 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Inflex — Overlays: release note, tour, toasts, drawers, dropdowns, palette
+   No frosted glass anywhere: flat paper sheets with an ink edge.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html.ff-enabled *,
+html.ff-enabled *::before,
+html.ff-enabled *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* shared scrim */
+html.ff-enabled:not(#ffx) .ff-gpa-backdrop,
+html.ff-enabled:not(#ffx) .ff-command-palette-backdrop {
+    background: rgb(24 24 27 / 0.32) !important;
+}
+html.ff-dark.ff-enabled:not(#ffx) .ff-gpa-backdrop,
+html.ff-dark.ff-enabled:not(#ffx) .ff-command-palette-backdrop { background: rgb(0 0 0 / 0.6) !important; }
+
+/* ── Release note ───────────────────────────────────────────────────────── */
+html:not(#ffx) #ff-update-note.ff-update-note {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 22px !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 9000 !important;
+    width: auto !important;
+    max-width: calc(100vw - 32px) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-family: var(--font-sans) !important;
+    color: var(--text) !important;
+    animation: ff-note-in 360ms var(--ease-spring) both !important;
+}
+@keyframes ff-note-in { from { opacity: 0; transform: translateY(16px) rotate(1deg); } to { opacity: 1; transform: none; } }
+html:not(#ffx) #ff-update-note.ff-note-out { opacity: 0 !important; transform: translateY(10px) !important; transition: opacity 200ms ease, transform 200ms ease !important; }
+html:not(#ffx) #ff-update-note .ff-note-mark { width: 22px; height: 22px; border-radius: 4px; flex: none; }
+
+html:not(#ffx) #ff-update-note .ff-note-pill-bar {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    height: 42px !important;
+    padding: 0 14px 0 10px !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-full) !important;
+    background: var(--bg-elevated) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    font: 600 13px var(--font-sans) !important;
+    transition: transform var(--transition-fast) var(--ease-out), box-shadow var(--transition-fast) var(--ease-out) !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-pill-bar:hover { transform: translate(-1px, -1px) !important; box-shadow: none !important; }
+html:not(#ffx) #ff-update-note .ff-note-pill-text { color: var(--text) !important; font-weight: 700 !important; }
+html:not(#ffx) #ff-update-note .ff-note-pill-cta { color: var(--text-muted) !important; font-weight: 600 !important; }
+
+html:not(#ffx) #ff-update-note .ff-note-card-body {
+    width: 372px !important;
+    max-width: 100% !important;
+    padding: 18px 20px 18px !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-elevated) !important;
+    box-shadow: none !important;
+    position: relative !important;
+}
+/* paper tab of highlighter tape on top */
+html:not(#ffx) #ff-update-note .ff-note-card-body::before {
+    content: '';
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 86px;
+    height: 20px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: color-mix(in srgb, var(--mark) 85%, transparent);
+    border-radius: 2px;
+}
+html:not(#ffx) #ff-update-note .ff-note-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-badge {
+    flex: 1 !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--text-subtle) !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-badge b {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--text);
+    color: var(--bg);
+    letter-spacing: 0.04em;
+}
+html:not(#ffx) #ff-update-note .ff-note-close {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    border: 1px solid var(--border) !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-close:hover { background: var(--surface-hover) !important; color: var(--text) !important; }
+html:not(#ffx) #ff-update-note .ff-note-title {
+    margin: 0 0 6px !important;
+    font-family: var(--font-display) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--text) !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-subtitle {
+    margin: 0 0 12px !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    color: var(--text-muted) !important;
+    background: transparent !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-list {
+    list-style: none !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-list li {
+    display: flex !important;
+    gap: 10px !important;
+    align-items: flex-start !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    color: var(--text-muted) !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-list li::before { display: none !important; }
+html:not(#ffx) #ff-update-note .ff-note-list strong { display: block; color: var(--text) !important; font-weight: 700 !important; }
+html:not(#ffx) #ff-update-note .ff-note-num {
+    flex: none;
+    width: 22px; height: 22px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--mark);
+    color: var(--mark-ink);
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-top: 1px;
+}
+html:not(#ffx) #ff-update-note .ff-note-sign {
+    margin: 0 0 14px !important;
+    font-family: var(--font-display) !important;
+    font-style: italic;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: var(--text) !important;
+    text-align: right !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-actions { display: flex !important; gap: 8px !important; margin: 0 !important; }
+html:not(#ffx) #ff-update-note .ff-note-btn-gotit,
+html:not(#ffx) #ff-update-note .ff-note-btn-primary {
+    flex: 1 !important;
+    height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: var(--radius-md) !important;
+    font: 700 13.5px var(--font-sans) !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast) !important;
+}
+html:not(#ffx) #ff-update-note .ff-note-btn-gotit { background: var(--accent) !important; color: var(--accent-ink) !important; border: 1.5px solid var(--accent) !important; }
+html:not(#ffx) #ff-update-note .ff-note-btn-primary { background: transparent !important; color: var(--text) !important; border: 1.5px solid var(--border-hover) !important; }
+html:not(#ffx) #ff-update-note .ff-note-btn-gotit:hover { transform: translate(-1px, -1px) !important; box-shadow: none !important; }
+html:not(#ffx) #ff-update-note .ff-note-btn-primary:hover { border-color: var(--text) !important; }
+html:not(#ffx) #ff-update-note .ff-note-guide { display: none !important; }
+
+/* ── First-run tour ─────────────────────────────────────────────────────── */
+html:not(#ffx) #ff-tutorial-overlay { background: rgb(19 19 18 / 0.72) !important; }
+html:not(#ffx) .ff-tutorial-tooltip {
+    width: 330px !important;
+    max-width: calc(100vw - 32px) !important;
+    padding: 18px 18px 14px !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-elevated) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+    font-family: var(--font-sans) !important;
+}
+html:not(#ffx) .ff-tutorial-title {
+    font-family: var(--font-display) !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--text) !important;
+    margin: 0 0 6px !important;
+}
+html:not(#ffx) .ff-tutorial-text { font-size: 13.5px !important; line-height: 1.5 !important; color: var(--text-muted) !important; }
+html:not(#ffx) .ff-tutorial-footer { margin-top: 14px !important; align-items: center !important; }
+html:not(#ffx) .ff-tutorial-counter {
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    color: var(--text-subtle) !important;
+}
+html:not(#ffx) .ff-tutorial-next {
+    height: 34px !important;
+    padding: 0 16px !important;
+    border-radius: var(--radius-md) !important;
+    border: 1.5px solid var(--accent) !important;
+    background: var(--accent) !important;
+    color: var(--accent-ink) !important;
+    font: 700 13px var(--font-sans) !important;
+    box-shadow: none !important;
+}
+html:not(#ffx) .ff-tutorial-skip {
+    height: 34px !important;
+    padding: 0 12px !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-hover) !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    font: 600 13px var(--font-sans) !important;
+    box-shadow: none !important;
+}
+
+/* ── Toasts ─────────────────────────────────────────────────────────────── */
+html:not(#ffx) .ff-toast {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 26px !important;
+    transform: translate(-50%, 12px) !important;
+    padding: 11px 16px 11px 14px !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-strong) !important;
+    background: var(--text) !important;
+    color: var(--bg) !important;
+    box-shadow: none !important;
+    font: 600 13.5px var(--font-sans) !important;
+    max-width: min(480px, calc(100vw - 32px)) !important;
+}
+html:not(#ffx) .ff-toast.open { transform: translate(-50%, 0) !important; }
+html:not(#ffx) .ff-toast.ff-toast-error { box-shadow: none !important; }
+html:not(#ffx) .ff-toast.ff-toast-success { box-shadow: none !important; }
+
+/* ── Dropdown menus (semester, target grade, planner selects) ───────────── */
+html.ff-enabled:not(#ffx) .ff-semester-dropdown,
+html.ff-enabled:not(#ffx) [class*="ff-custom-select-menu"],
+html.ff-enabled:not(#ffx) .ff-tier-sel-menu {
+    padding: 6px !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-md) !important;
+    background: var(--bg-elevated) !important;
+    box-shadow: none !important;
+}
+html.ff-enabled:not(#ffx) .ff-semester-option,
+html.ff-enabled:not(#ffx) [class*="ff-custom-select-option"] {
+    border-radius: var(--radius-sm) !important;
+    color: var(--text) !important;
+    font: 600 13.5px var(--font-sans) !important;
+    background: transparent !important;
+}
+html.ff-enabled:not(#ffx) .ff-semester-option:hover,
+html.ff-enabled:not(#ffx) [class*="ff-custom-select-option"]:hover { background: var(--surface-hover) !important; }
+html.ff-enabled:not(#ffx) .ff-semester-option.active,
+html.ff-enabled:not(#ffx) [class*="ff-custom-select-option"].active,
+html.ff-enabled:not(#ffx) [class*="ff-custom-select-option"][aria-selected="true"] {
+    background: var(--mark-soft) !important;
+    color: var(--text) !important;
+    box-shadow: inset 3px 0 0 var(--accent) !important;
+}
+
+/* ── Updates drawer ─────────────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx) .ff-updates-drawer,
+html.ff-enabled:not(#ffx) .ff-updates-drawer-content {
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-elevated) !important;
+}
+html.ff-enabled:not(#ffx) .ff-updates-drawer {
+    border: 1px solid var(--border-strong) !important;
+    box-shadow: none !important;
+}
+html.ff-enabled:not(#ffx) .ff-updates-drawer-header { border-bottom: 1px solid var(--border) !important; background: transparent !important; }
+html.ff-enabled:not(#ffx) .ff-updates-drawer-title { font-family: var(--font-display) !important; font-weight: 700 !important; color: var(--text) !important; }
+
+/* ── GPA planner drawer ─────────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx) .ff-gpa-sidebar {
+    background: var(--bg-elevated) !important;
+    border-left: 1px solid var(--border-strong) !important;
+    box-shadow: -6px 0 0 color-mix(in srgb, var(--text) 10%, transparent) !important;
+    color: var(--text) !important;
+    font-family: var(--font-sans) !important;
+}
+html.ff-enabled:not(#ffx) .ff-gpa-header { border-bottom: 1px solid var(--border) !important; background: transparent !important; }
+html.ff-enabled:not(#ffx) .ff-gpa-header h3 { font-family: var(--font-display) !important; font-size: 22px !important; font-weight: 700 !important; color: var(--text) !important; }
+html.ff-enabled:not(#ffx) .ff-gpa-hero {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: none !important;
+}
+html.ff-enabled:not(#ffx) .ff-gpa-hero-label { font-size: 11px !important; font-weight: 800 !important; letter-spacing: 0.1em !important; color: var(--text-subtle) !important; }
+html.ff-enabled:not(#ffx) .ff-gpa-hero-value {
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em !important;
+    font-variant-numeric: tabular-nums !important;
+}
+html.ff-enabled:not(#ffx) .ff-planner-row { border-bottom: 1px solid var(--rule) !important; background: transparent !important; }
+html.ff-enabled:not(#ffx) .ff-planner-row-info { color: var(--text) !important; }
+html.ff-enabled:not(#ffx) .ff-planner-row-meta { color: var(--text-subtle) !important; font-size: 12px !important; }
+html.ff-enabled:not(#ffx) .ff-gpa-needs-cr { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; }
+.ff-cr-picker { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; flex: none; }
+html.ff-enabled .ff-cr-pick {
+    width: 30px; height: 30px;
+    border: 0; border-right: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font: 700 13px var(--font-sans);
+    cursor: pointer;
+}
+html.ff-enabled .ff-cr-pick:last-child { border-right: 0; }
+html.ff-enabled .ff-cr-pick.is-suggested { background: var(--mark-soft); }
+html.ff-enabled .ff-cr-pick:hover { background: var(--mark); color: var(--mark-ink); }
+
+/* ── Command palette ────────────────────────────────────────────────────── */
+html:not(#ffx) .ff-command-palette {
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-elevated) !important;
+    box-shadow: none !important;
+    font-family: var(--font-sans) !important;
+}
+html:not(#ffx) #ff-update-note.ff-pill-expanded .ff-note-pill-bar { display: none !important; }
+html:not(#ffx) #ff-update-note.ff-pill-collapsed .ff-note-card-body { display: none !important; }
+html:not(#ffx) .ff-command-palette .ff-command-input,
+html:not(#ffx) .ff-command-palette .ff-command-input:focus,
+html:not(#ffx) .ff-command-palette .ff-command-input:focus-visible {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    font: 500 16px var(--font-sans) !important;
+    color: var(--text) !important;
+}

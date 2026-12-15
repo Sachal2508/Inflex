@@ -1,0 +1,737 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Inflex — Marks page ("report card + ledger")
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html.ff-enabled #ff-root {
+    max-width: var(--ff-content-max) !important;
+    margin: 0 auto !important;
+    padding: 6px 0 96px !important;
+    font-family: var(--font-sans) !important;
+    color: var(--text) !important;
+    background: transparent !important;
+    animation: ff-page-in 260ms var(--ease-out) both !important;
+}
+@keyframes ff-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── Page header ────────────────────────────────────────────────────────── */
+#ff-root .ff-header { margin: 0 0 22px !important; }
+#ff-root .ff-header-bar { align-items: flex-end !important; gap: 14px 18px !important; }
+#ff-root .ff-header h2 {
+    font-family: var(--font-display) !important;
+    font-size: 36px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--text) !important;
+    margin: 0 !important;
+}
+#ff-root .ff-header-left { align-items: flex-end !important; gap: 14px !important; }
+
+/* Semester picker: reads like an editable heading, not a pill */
+html.ff-enabled:not(#ffx) #ff-root .ff-header .ff-semester-selector {
+    height: auto !important;
+    padding: 2px 4px 3px !important;
+    border: 0 !important;
+    border-bottom: 2px dotted var(--border-strong) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-muted) !important;
+    font-family: var(--font-display) !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    gap: 6px !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-header .ff-semester-selector:hover,
+html.ff-enabled:not(#ffx) #ff-root .ff-header .ff-semester-selector[aria-expanded="true"] {
+    color: var(--text) !important;
+    border-bottom-color: var(--accent) !important;
+    background: transparent !important;
+}
+
+/* Header buttons */
+html.ff-enabled:not(#ffx) #ff-root .ff-header-action-btn {
+    height: 36px !important;
+    padding: 0 13px !important;
+    gap: 7px !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-hover) !important;
+    background: var(--bg-elevated) !important;
+    color: var(--text) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: transform var(--transition-fast) var(--ease-out), box-shadow var(--transition-fast) var(--ease-out), border-color var(--transition-fast) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-header-action-btn svg { width: 15px !important; height: 15px !important; color: var(--text-muted) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-header-action-btn:hover {
+    border-color: var(--text) !important;
+    transform: translate(-1px, -1px) !important;
+    box-shadow: none !important;
+    background: var(--bg-elevated) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-header-action-btn:active { transform: none !important; box-shadow: none !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-updates-count-badge:not(.is-zero) {
+    background: var(--danger) !important;
+    color: var(--text-inverse) !important;
+    border: 2px solid var(--bg) !important;
+}
+
+/* ── Course rail ────────────────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx) #ff-root .ff-course-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)) !important;
+    gap: 10px !important;
+    margin-top: 22px !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-tab {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    padding: 12px 14px 16px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-elevated) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    overflow: hidden !important;
+    transform: none;
+    transition: transform var(--transition-fast) var(--ease-out), box-shadow var(--transition-fast) var(--ease-out), border-color var(--transition-fast) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-tab:hover {
+    border-color: var(--border-strong) !important;
+    background: var(--bg-elevated) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-tab.active,
+html.ff-dark.ff-enabled:not(#ffx) #ff-root .ff-tab.active {
+    border-color: var(--text) !important;
+    background: var(--bg-elevated) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+    transform: translate(-1px, -1px) !important;
+}
+#ff-root .ff-tab-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-tab .ff-tab-code {
+    font-family: var(--font-sans) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    color: var(--text) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-tab.active .ff-tab-code {
+    background: var(--hl-swipe) !important;
+    padding: 0 2px !important;
+    margin: 0 -2px !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-tab .ff-tab-name {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    color: var(--text-muted) !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    min-height: 2.7em;
+}
+#ff-root .ff-tab-grade {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid currentColor;
+    line-height: 1.3;
+}
+#ff-root .ff-tab-meter {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background: var(--surface-hover);
+}
+#ff-root .ff-tab-meter > span {
+    display: block;
+    height: 100%;
+    background: currentColor;
+    transition: width 600ms var(--ease-out);
+}
+#ff-root .ff-tab[data-grade-tier="a"] .ff-tab-meter,
+#ff-root [data-grade-tier="a"].ff-tab-grade { color: var(--grade-a); }
+#ff-root .ff-tab[data-grade-tier="b"] .ff-tab-meter,
+#ff-root [data-grade-tier="b"].ff-tab-grade { color: var(--grade-b); }
+#ff-root .ff-tab[data-grade-tier="c"] .ff-tab-meter,
+#ff-root [data-grade-tier="c"].ff-tab-grade { color: var(--grade-c); }
+#ff-root .ff-tab[data-grade-tier="d"] .ff-tab-meter,
+#ff-root [data-grade-tier="d"].ff-tab-grade { color: var(--grade-d); }
+html.ff-enabled:not(#ffx) #ff-root .ff-tab.ff-tab-golden::after {
+    content: 'FINAL';
+    position: absolute;
+    right: 10px;
+    bottom: 9px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--text-subtle);
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-tab.ff-tab-golden { border-style: solid !important; }
+
+/* ── Overall standing (hero) ────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx) #ff-root .ff-overall-card,
+html.ff-enabled:not(#ffx) #ff-root .ff-progress-card.ff-overall-card {
+    position: relative !important;
+    margin: 26px 0 22px !important;
+    padding: 26px 30px 22px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-xl) !important;
+    background: var(--bg-elevated) !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+#ff-root .ff-hero-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+#ff-root .ff-hero-titles { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#ff-root .ff-hero-code {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--text-subtle);
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-course-title {
+    font-family: var(--font-display) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--text) !important;
+    margin: 0 !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-oa-label {
+    flex: none !important;
+    margin: 4px 0 0 !important;
+    padding: 4px 10px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-full) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--text-muted) !important;
+    background: var(--surface) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-big-score-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    margin: 0 0 6px !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-big-score {
+    display: flex !important;
+    align-items: center !important;
+    gap: 22px !important;
+    font-family: var(--font-display) !important;
+    font-size: 64px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.04em !important;
+    color: var(--text) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+/* Grade "stamp" */
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-badge {
+    --stamp: var(--grade-a);
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 82px !important;
+    height: 82px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 2.5px solid var(--stamp) !important;
+    outline: 1px solid var(--stamp) !important;
+    outline-offset: 3px !important;
+    background: transparent !important;
+    color: var(--stamp) !important;
+    box-shadow: none !important;
+    transform: rotate(-9deg) !important;
+    font-family: var(--font-sans) !important;
+    letter-spacing: 0 !important;
+    line-height: 1 !important;
+    flex: none !important;
+    animation: ff-stamp 420ms var(--ease-spring) both;
+}
+@keyframes ff-stamp { from { opacity: 0; transform: rotate(-20deg) scale(1.35); } to { opacity: 1; transform: rotate(-9deg) scale(1); } }
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-badge[data-grade-tier="b"] { --stamp: var(--grade-b); }
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-badge[data-grade-tier="c"] { --stamp: var(--grade-c); }
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-badge[data-grade-tier="d"] { --stamp: var(--grade-d); }
+#ff-root .ff-stamp-grade { font-family: var(--font-display); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+#ff-root .ff-stamp-gpa { margin-top: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+
+#ff-root .ff-hero-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    text-align: right;
+}
+#ff-root .ff-hero-delta {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-variant-numeric: tabular-nums;
+}
+#ff-root .ff-hero-delta.is-up { color: var(--success); background: var(--success-soft); }
+#ff-root .ff-hero-delta.is-down { color: var(--danger); background: var(--danger-soft); }
+html.ff-enabled:not(#ffx) #ff-root .ff-right-avg-text {
+    font-size: 12.5px !important;
+    color: var(--text-subtle) !important;
+    line-height: 1.35 !important;
+    text-align: right !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-right-avg-text strong {
+    font-family: var(--font-display) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: var(--text-muted) !important;
+}
+
+/* ── The ruler ──────────────────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx) #ff-root .ff-bar-wrapper { padding: 30px 0 40px !important; margin: 0 !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-bar-track {
+    height: 14px !important;
+    border-radius: 3px !important;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), color-mix(in srgb, var(--text) 10%, transparent) calc(10% - 1px) 10%),
+        var(--surface-sunken) !important;
+    box-shadow: inset 0 0 0 1px var(--border) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-bar-fill {
+    border-radius: 3px 0 0 3px !important;
+    background: var(--text) !important;
+    background-image: none !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-bar-fill::before,
+html.ff-enabled:not(#ffx) #ff-root .ff-bar-fill::after { display: none !important; animation: none !important; }
+
+/* grade cut lines are always visible (letters below, % on hover) */
+html.ff-enabled:not(#ffx) #ff-root .ff-threshold { height: 14px !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-threshold-line,
+html.ff-enabled:not(#ffx) #ff-root .ff-threshold-line.is-hidden {
+    opacity: 1 !important;
+    width: 1px !important;
+    height: 20px !important;
+    margin-top: -3px !important;
+    background: color-mix(in srgb, var(--text) 35%, transparent) !important;
+    border-radius: 0 !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-threshold-label {
+    opacity: 1 !important;
+    transform: none !important;
+    bottom: -21px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    color: var(--text-subtle) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-threshold-pct {
+    top: auto !important;
+    bottom: -36px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    color: var(--text-subtle) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-threshold-label.ff-threshold-golden,
+html.ff-dark.ff-enabled:not(#ffx) #ff-root .ff-threshold-label.ff-threshold-golden {
+    color: var(--mark-ink) !important;
+    background: var(--mark) !important;
+    padding: 0 4px !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-bar-track:hover .ff-threshold-pct { opacity: 1 !important; transform: none !important; }
+
+/* pointers */
+html.ff-enabled:not(#ffx) #ff-root .ff-ptr-me { top: -24px !important; z-index: 12 !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-ptr-line-me {
+    width: 2px !important;
+    height: 38px !important;
+    background: var(--text) !important;
+    border-radius: 0 !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-ptr-label-me {
+    top: -20px !important;
+    padding: 2px 7px !important;
+    border-radius: var(--radius-xs) !important;
+    background: var(--text) !important;
+    color: var(--bg) !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-ptr-avg { top: -6px !important; z-index: 11 !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-ptr-line-avg {
+    width: 0 !important;
+    height: 26px !important;
+    border-left: 2px dashed var(--text-muted) !important;
+    background: transparent !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-ptr-avg .ff-ptr-label {
+    position: absolute !important;
+    top: -18px !important;
+    margin: 0 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: var(--text-muted) !important;
+    background: var(--bg-elevated) !important;
+    padding: 0 4px !important;
+}
+
+html.ff-enabled:not(#ffx) #ff-root .ff-stats-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    margin: 4px 0 18px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 12.5px !important;
+    color: var(--text-subtle) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-stats-row strong { color: var(--text) !important; font-weight: 700 !important; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+/* Target grade: a highlighted sentence */
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px 12px !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    border: 1px dashed var(--accent-border) !important;
+    border-radius: var(--radius-md) !important;
+    background: var(--mark-soft) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-label {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--text) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-tier-sel-trigger {
+    height: 32px !important;
+    padding: 0 10px !important;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--border-strong) !important;
+    background: var(--bg-elevated) !important;
+    color: var(--text) !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+}
+html.ff-enabled:not(#ffx) #ff-root :is(.ff-gpa-next, .ff-gpa-top, .ff-gpa-impossible) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--text) !important;
+    cursor: pointer;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-top { color: var(--success) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-impossible { color: var(--danger) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-gpa-noremain { font-size: 12px !important; color: var(--text-subtle) !important; }
+
+/* ── Category ledgers ───────────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx) #ff-root .ff-cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)) !important;
+    gap: 16px !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-card,
+html.ff-enabled:not(#ffx) #ff-root .ff-card.ff-alert {
+    padding: 20px 22px 12px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-elevated) !important;
+    box-shadow: none !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-card:hover { border-color: var(--border-hover) !important; transform: none !important; box-shadow: none !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-card-top-row { margin: 0 0 2px !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-card-weight-meta {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--text-subtle) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-card-diff {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 2px 8px !important;
+    border-radius: var(--radius-full) !important;
+    border: 0 !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-card-diff.is-positive { color: var(--success) !important; background: var(--success-soft) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-card-diff.is-negative { color: var(--danger) !important; background: var(--danger-soft) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-cat-title {
+    font-family: var(--font-display) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--text) !important;
+    margin: 2px 0 12px !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-card-scores {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-score-label {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--text-subtle) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-score {
+    font-family: var(--font-display) !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: var(--text) !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: -0.02em !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-score-avg {
+    font-family: var(--font-display) !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+#ff-root .ff-cat-meter {
+    position: relative;
+    height: 6px;
+    margin: 0 0 10px;
+    border-radius: 3px;
+    background: var(--surface-sunken);
+}
+#ff-root .ff-cat-meter-me { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--text); }
+#ff-root .ff-alert .ff-cat-meter-me { background: var(--danger); }
+#ff-root .ff-cat-meter-avg {
+    position: absolute;
+    top: -4px; bottom: -4px;
+    width: 0;
+    border-left: 2px dashed var(--text-muted);
+}
+
+/* item lines */
+html.ff-enabled:not(#ffx) #ff-root .ff-items-table { border-top: 1px solid var(--border) !important; margin: 0 !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-item-row {
+    padding: 9px 4px 9px 8px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--rule) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    position: relative !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-item-row:last-child { border-bottom: 0 !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-item-row:hover { background: var(--surface) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-item-row.ff-item-below,
+html.ff-dark.ff-enabled:not(#ffx) #ff-root .ff-item-row.ff-item-below { background: transparent !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-item-row.ff-item-below::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important; top: 9px !important; bottom: 9px !important;
+    width: 3px !important;
+    border-radius: 2px !important;
+    background: var(--danger) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-item-row.ff-item-below .ff-item-val { color: var(--danger) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-warn-icon { display: none !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-item-label { color: var(--text) !important; font-weight: 500 !important; font-size: 13.5px !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-item-weightage {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: var(--text-subtle) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-item-val { font-weight: 700 !important; color: var(--text) !important; font-variant-numeric: tabular-nums !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-item-avg { color: var(--text-muted) !important; font-size: 12.5px !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-item-minmax {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-size: 11.5px !important;
+    color: var(--text-subtle) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-item-row.is-dropped .ff-item-label-text,
+html.ff-enabled:not(#ffx) #ff-root .ff-item-row.is-dropped .ff-item-val { text-decoration: line-through !important; color: var(--text-subtle) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-badge-dropped,
+html.ff-enabled:not(#ffx) #ff-root .ff-badge-new,
+html.ff-enabled:not(#ffx) #ff-root .ff-badge-upd {
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    padding: 2px 5px !important;
+    border-radius: 3px !important;
+    margin-right: 6px !important;
+    border: 0 !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-badge-dropped { background: var(--surface-hover) !important; color: var(--text-muted) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-badge-new { background: var(--mark) !important; color: var(--mark-ink) !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-badge-upd { background: var(--text) !important; color: var(--bg) !important; }
+
+/* ── Grand total: a ledger footer ───────────────────────────────────────── */
+html.ff-enabled:not(#ffx) #ff-root .ff-grand-total-card,
+html.ff-dark.ff-enabled:not(#ffx) #ff-root .ff-grand-total-card {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    border: 1px solid var(--border) !important;
+    border-top: 4px double var(--text) !important;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg) !important;
+    background: var(--bg-elevated) !important;
+    color: var(--text) !important;
+    box-shadow: none !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-gt-header {
+    font-family: var(--font-display) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+    color: var(--text) !important;
+    margin: 0 0 12px !important;
+}
+#ff-root .ff-gt-header span { font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--text-subtle); margin-left: 8px; }
+html.ff-enabled:not(#ffx) #ff-root .ff-gt-grid { gap: 8px 18px !important; }
+html.ff-enabled:not(#ffx) #ff-root .ff-gt-label {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    color: var(--text-subtle) !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-gt-val {
+    font-family: var(--font-display) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--text) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+html.ff-enabled:not(#ffx) #ff-root .ff-gt-val.ff-gt-highlight {
+    color: var(--text) !important;
+    background: var(--hl-swipe) !important;
+    padding: 0 3px !important;
+    margin: 0 -3px !important;
+    width: fit-content;
+}
+
+/* ── Empty / loading states ─────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx) #ff-root .ff-marks-empty,
+html.ff-enabled:not(#ffx) #ff-root [class*="ff-marks-empty"] {
+    border: 1px dashed var(--border-strong) !important;
+    border-radius: var(--radius-lg) !important;
+    background: var(--bg-elevated) !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 760px) {
+    html.ff-enabled:not(#ffx) #ff-root .ff-cards-grid { grid-template-columns: 1fr !important; }
+    html.ff-enabled:not(#ffx) #ff-root .ff-big-score { font-size: 46px !important; gap: 14px !important; }
+    html.ff-enabled:not(#ffx) #ff-root .ff-gpa-badge { width: 64px !important; height: 64px !important; }
+    #ff-root .ff-stamp-grade { font-size: 22px; }
+    html.ff-enabled:not(#ffx) #ff-root .ff-big-score-row { flex-direction: column !important; align-items: flex-start !important; }
+    #ff-root .ff-hero-side { align-items: flex-start; text-align: left; }
+    html.ff-enabled:not(#ffx) #ff-root .ff-overall-card { padding: 20px 18px !important; }
+}
+
+/* ── Relative grading lab ───────────────────────────────────────────────── */
+#ff-root .ff-rel-row {
+    margin: 10px 0 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+}
+#ff-root .ff-rel-row > summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 13.5px;
+}
+#ff-root .ff-rel-row > summary::-webkit-details-marker { display: none; }
+#ff-root .ff-rel-label { font-weight: 700; color: var(--text); }
+#ff-root .ff-rel-text { color: var(--text-muted); }
+#ff-root .ff-rel-text b { color: var(--text); font-variant-numeric: tabular-nums; }
+#ff-root .ff-rel-grade {
+    --stamp: var(--text-muted);
+    min-width: 34px; height: 26px; padding: 0 8px;
+    display: inline-grid; place-items: center;
+    border: 2px solid var(--stamp); border-radius: var(--radius-full);
+    color: var(--stamp); font-family: var(--font-display); font-weight: 800; font-size: 14px;
+}
+#ff-root .ff-rel-grade[data-grade-tier="a"] { --stamp: var(--grade-a); }
+#ff-root .ff-rel-grade[data-grade-tier="b"] { --stamp: var(--grade-b); }
+#ff-root .ff-rel-grade[data-grade-tier="c"] { --stamp: var(--grade-c); }
+#ff-root .ff-rel-grade[data-grade-tier="d"] { --stamp: var(--grade-d); }
+#ff-root .ff-rel-verdict { font-size: 12px; font-weight: 700; color: var(--text-subtle); }
+#ff-root .ff-rel-verdict.is-up { color: var(--success); }
+#ff-root .ff-rel-verdict.is-down { color: var(--danger); }
+#ff-root .ff-rel-toggle {
+    margin-left: auto;
+    font-size: 12px; font-weight: 700; color: var(--text-muted);
+    padding: 3px 9px; border: 1px solid var(--border-hover); border-radius: var(--radius-full);
+}
+#ff-root .ff-rel-row[open] .ff-rel-toggle { background: var(--text); color: var(--bg); border-color: var(--text); }
+#ff-root .ff-rel-scale {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 6px;
+    padding: 0 14px 10px;
+}
+#ff-root .ff-rel-band {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+    padding: 6px 9px; border-radius: var(--radius-sm);
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 12px;
+}
+#ff-root .ff-rel-band span { font-weight: 800; }
+#ff-root .ff-rel-band b { font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+#ff-root .ff-rel-band.is-off { opacity: 0.45; }
+#ff-root .ff-rel-band.is-you { background: var(--mark); border-color: var(--accent); color: var(--mark-ink); }
+#ff-root .ff-rel-band.is-you b { color: var(--mark-ink); }
+#ff-root .ff-rel-note { margin: 0; padding: 0 14px 12px; font-size: 12px; color: var(--text-subtle); }

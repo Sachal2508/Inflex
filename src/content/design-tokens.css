@@ -1,0 +1,297 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Inflex Design Tokens — Swiss
+   White sheet, one blue, hairline rules, one typeface (Archivo).
+   Numbers are the composition: scores, GPAs and dates are set large and narrow.
+   Grade / attendance colours are functional only and never decorative.
+   No blur, no glass, no gradients, no offset shadows.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+    --font-display: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-figures: 'Archivo Figures', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Consolas', monospace;
+    --stretch-narrow: 68%;
+    --stretch-figures: 74%;
+    --text-2xs: 0.6875rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.8125rem;
+    --text-base: 0.9375rem;
+    --text-lg: 1.0625rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.5rem;
+    --text-5xl: 3.5rem;
+    --leading-none: 1;
+    --leading-tight: 1.1;
+    --leading-snug: 1.3;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.62;
+    --tracking-tighter: -0.03em;
+    --tracking-tight: -0.015em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.02em;
+    --tracking-wider: 0.06em;
+
+    --space-0: 0;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+
+    /* Square sheet: corners are barely there */
+    --radius-xs: 0px;
+    --radius-sm: 2px;
+    --radius-md: 2px;
+    --radius-lg: 3px;
+    --radius-xl: 4px;
+    --radius-2xl: 4px;
+    --radius-full: 9999px;
+
+    /* Structure comes from 1px rules; only floating layers cast a shadow */
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-md: 0 10px 30px -12px rgb(10 12 20 / 0.22);
+    --shadow-lg: 0 18px 40px -16px rgb(10 12 20 / 0.26);
+    --shadow-xl: 0 28px 60px -22px rgb(10 12 20 / 0.30);
+    --shadow-overlay: 0 30px 70px -24px rgb(10 12 20 / 0.36);
+    --shadow-ring: 0 0 0 3px var(--accent-soft-hover);
+    --shadow-press: none;
+
+    --z-base: 0;
+    --z-dropdown: 1000;
+    --z-sticky: 1100;
+    --z-fixed: 1200;
+    --z-overlay: 1300;
+    --z-modal: 1400;
+    --z-toast: 1500;
+    --z-tooltip: 1600;
+
+    --transition-fast: 140ms;
+    --transition-base: 220ms;
+    --transition-slow: 380ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --ff-sidebar-width: 256px;
+    --ff-topbar-height: 60px;
+    --ff-content-max: 1200px;
+
+    /* ── Light: the white sheet ─────────────────────────────────────────── */
+    --bg: #F7F7F8;
+    --bg-elevated: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-hover: #F1F1F3;
+    --surface-sunken: #EFEFF1;
+    --border: #E3E3E6;
+    --border-hover: #C9C9CF;
+    --border-strong: #0B0B0C;
+    --text: #0B0B0C;
+    --text-muted: #55565C;
+    --text-subtle: #8A8B92;
+    --text-inverse: #FFFFFF;
+
+    /* Yves Klein Blue — the one accent */
+    --accent: #002FA7;
+    --accent-hover: #00257F;
+    --accent-active: #001E68;
+    --accent-soft: #EBF0FC;
+    --accent-soft-hover: #D6E0FA;
+    --accent-border: #8FA5E0;
+    --accent-ink: #FFFFFF;
+    --mark: #002FA7;
+    --mark-strong: #00257F;
+    --mark-soft: #EBF0FC;
+    --mark-ink: #FFFFFF;
+
+    --success: #0B7A4B;
+    --success-hover: #08603B;
+    --success-soft: #E6F4EC;
+    --success-border: #8CCAA9;
+    --warning: #A35F00;
+    --warning-hover: #844D00;
+    --warning-soft: #FBF1E0;
+    --warning-border: #E2B56E;
+    --danger: #D4002A;
+    --danger-hover: #AD0022;
+    --danger-soft: #FCE8EC;
+    --danger-border: #F0A3B2;
+    --info: #002FA7;
+    --info-hover: #00257F;
+    --info-soft: #EBF0FC;
+    --info-border: #8FA5E0;
+
+    --grade-a: #0B7A4B;
+    --grade-a-soft: #E6F4EC;
+    --grade-b: #002FA7;
+    --grade-b-soft: #EBF0FC;
+    --grade-c: #A35F00;
+    --grade-c-soft: #FBF1E0;
+    --grade-d: #D4002A;
+    --grade-d-soft: #FCE8EC;
+    --grade-f: #9E001F;
+    --grade-f-soft: #F9DDE3;
+
+    --tier-perfect: #0B7A4B;
+    --tier-perfect-soft: #E6F4EC;
+    --tier-safe: #002FA7;
+    --tier-safe-soft: #EBF0FC;
+    --tier-warn: #A35F00;
+    --tier-warn-soft: #FBF1E0;
+    --tier-danger: #D4002A;
+    --tier-danger-soft: #FCE8EC;
+
+    /* Emphasis = a 2px blue rule under the text */
+    --hl-swipe: linear-gradient(transparent calc(100% - 2px), var(--accent) calc(100% - 2px));
+
+    --row-zebra: rgb(11 11 12 / 0.022);
+    --rule: var(--border);
+    --grid-line: rgb(11 11 12 / 0.045);
+
+    --ff-scrollbar-thumb: #CFCFD4;
+    --ff-scrollbar-track: transparent;
+    --ff-dropdown-scrollbar-thumb: #CFCFD4;
+    --ff-dropdown-scrollbar-track: transparent;
+    --ff-drawer-scrollbar-thumb: #CFCFD4;
+    --ff-drawer-scrollbar-track: transparent;
+}
+
+html.ff-dark {
+    color-scheme: dark;
+    /* ── Dark: the same sheet with the lights off ───────────────────────── */
+    --bg: #0C0C0D;
+    --bg-elevated: #141416;
+    --surface: #141416;
+    --surface-hover: #1C1C1F;
+    --surface-sunken: #08080A;
+    --border: #26262A;
+    --border-hover: #3A3A40;
+    --border-strong: #F2F2F3;
+    --text: #F2F2F3;
+    --text-muted: #A3A4AB;
+    --text-subtle: #6E6F77;
+    --text-inverse: #0C0C0D;
+
+    --accent: #6F8DFF;
+    --accent-hover: #8CA4FF;
+    --accent-active: #A6B8FF;
+    --accent-soft: #141C38;
+    --accent-soft-hover: #1C2750;
+    --accent-border: #3550B8;
+    --accent-ink: #0C0C0D;
+    --mark: #6F8DFF;
+    --mark-strong: #8CA4FF;
+    --mark-soft: #141C38;
+    --mark-ink: #0C0C0D;
+
+    --success: #4CC38A;
+    --success-hover: #6FD3A2;
+    --success-soft: #0F2219;
+    --success-border: #1F6B47;
+    --warning: #F0A93C;
+    --warning-hover: #F6BF68;
+    --warning-soft: #261A08;
+    --warning-border: #8A5A12;
+    --danger: #FF5370;
+    --danger-hover: #FF7A90;
+    --danger-soft: #2A0E15;
+    --danger-border: #9A1E35;
+    --info: #6F8DFF;
+    --info-hover: #8CA4FF;
+    --info-soft: #141C38;
+    --info-border: #3550B8;
+
+    --grade-a: #4CC38A;
+    --grade-a-soft: #0F2219;
+    --grade-b: #6F8DFF;
+    --grade-b-soft: #141C38;
+    --grade-c: #F0A93C;
+    --grade-c-soft: #261A08;
+    --grade-d: #FF5370;
+    --grade-d-soft: #2A0E15;
+    --grade-f: #E0304F;
+    --grade-f-soft: #240A10;
+
+    --tier-perfect: #4CC38A;
+    --tier-perfect-soft: #0F2219;
+    --tier-safe: #6F8DFF;
+    --tier-safe-soft: #141C38;
+    --tier-warn: #F0A93C;
+    --tier-warn-soft: #261A08;
+    --tier-danger: #FF5370;
+    --tier-danger-soft: #2A0E15;
+
+    --row-zebra: rgb(255 255 255 / 0.02);
+    --grid-line: rgb(255 255 255 / 0.04);
+
+    --shadow-md: 0 12px 30px -12px rgb(0 0 0 / 0.7);
+    --shadow-lg: 0 18px 40px -16px rgb(0 0 0 / 0.75);
+    --shadow-xl: 0 28px 60px -22px rgb(0 0 0 / 0.8);
+    --shadow-overlay: 0 30px 70px -24px rgb(0 0 0 / 0.85);
+
+    --ff-scrollbar-thumb: #34343A;
+    --ff-dropdown-scrollbar-thumb: #34343A;
+    --ff-drawer-scrollbar-thumb: #34343A;
+}
+
+/* Legacy aliases — older components read these names */
+html.ff-enabled, html.ff-dark, :root {
+    --card-bg: var(--bg-elevated);
+    --border-color: var(--border);
+    --text-color: var(--text);
+    --hover-bg: var(--surface-hover);
+    --primary-color: var(--accent);
+    --success-color: var(--success);
+    --ff-modal-ink-accent: var(--text);
+}
+
+/* ── Utilities ──────────────────────────────────────────────────────────── */
+.ff-tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+}
+.ff-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ff-line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.ff-sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0);
+    white-space: nowrap; border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    html.ff-enabled *, html.ff-enabled *::before, html.ff-enabled *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+.ff-line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.ff-focus-visible:focus-visible {
+    outline: 1px solid var(--border-strong);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-ring);
+}

@@ -1,0 +1,389 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Inflex — Sign-in page
+   Left: the form on a white sheet. Right: one block of Klein blue with a
+   12-column grid, today's date set large, and the portal's own welcome line.
+   Built against the real Flex markup (Metronic m-login--1).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html.ff-enabled:not(#ffx):not(#ffy) body:has(.m-login) { background: var(--bg-elevated) !important; }
+
+html.ff-enabled:not(#ffx):not(#ffy) .m-login,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login.m-login--1 {
+    background: var(--bg-elevated) !important;
+    min-height: 100vh !important;
+    font-family: var(--font-sans) !important;
+    color: var(--text) !important;
+}
+
+/* ── Form column ─────────────────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__aside {
+    width: min(560px, 44vw) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: var(--bg-elevated) !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__aside > .m-stack { display: block !important; height: auto !important; flex: 1 !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__aside .m-stack__item { display: block !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__wrapper {
+    padding: 48px 64px 32px !important;
+    max-width: 480px !important;
+    overflow: visible !important;
+    background: transparent !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__logo {
+    margin: 0 0 72px !important;
+    text-align: left !important;
+    animation: ff-login-rise 600ms var(--ease-out) both;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__logo a { display: inline-block !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__logo img,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__logo img.img-responsive {
+    width: auto !important;
+    height: 40px !important;
+    max-width: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    filter: none !important;
+}
+html.ff-dark.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__logo img { filter: brightness(0) invert(1) !important; }
+
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__head { margin: 0 0 32px !important; text-align: left !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__head::after { content: none !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__title,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__wrapper .m-login__head .m-login__title {
+    font-family: var(--font-display) !important;
+    font-size: 44px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.03em !important;
+    text-align: left !important;
+    color: var(--text) !important;
+    margin: 0 !important;
+    animation: ff-login-rise 600ms 60ms var(--ease-out) both;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__desc {
+    margin: 14px 0 0 !important;
+    text-align: left !important;
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+
+html.ff-enabled:not(#ffx):not(#ffy) .m-login form { margin: 0 !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login form > br { display: none !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-form .m-form__group,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-form.m-form--fit .m-form__group {
+    padding: 0 0 20px !important;
+    margin: 0 !important;
+    animation: ff-login-rise 600ms var(--ease-out) both;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-form__group:nth-of-type(1) { animation-delay: 120ms !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-form__group:nth-of-type(2) { animation-delay: 170ms !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-form__group h5 {
+    font-family: var(--font-sans) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--text-muted) !important;
+    margin: 0 0 8px !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-form__help { display: none !important; }
+
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .input-group {
+    height: 50px !important;
+    border: 1px solid var(--border-hover) !important;
+    border-radius: 0 !important;
+    background: var(--bg-elevated) !important;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-base) var(--ease-out) !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .input-group:hover { border-color: var(--text-subtle) !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .input-group:focus-within {
+    border-color: var(--accent) !important;
+    box-shadow: inset 0 -2px 0 var(--accent) !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .input-group .input-group-addon {
+    width: 48px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-right: 1px solid var(--border) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--text-subtle) !important;
+    transition: color var(--transition-fast) !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .input-group:focus-within .input-group-addon { color: var(--accent) !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .input-group .input-group-addon > i { color: inherit !important; font-size: 18px !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .input-group .form-control,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login input.form-control {
+    height: 48px !important;
+    padding: 0 16px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--text) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .form-control::placeholder { color: var(--text-subtle) !important; font-weight: 400 !important; opacity: 1 !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 40px var(--bg-elevated) inset !important;
+    -webkit-text-fill-color: var(--text) !important;
+}
+
+/* Cloudflare check sits on the grid like any other field */
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .cf-turnstile {
+    margin: 4px 0 20px !important;
+    min-height: 65px !important;
+    animation: ff-login-rise 600ms 220ms var(--ease-out) both;
+}
+
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__form-sub {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin: 0 0 28px !important;
+    animation: ff-login-rise 600ms 260ms var(--ease-out) both;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__form-sub .col {
+    flex: none !important; width: auto !important; max-width: none !important; padding: 0 !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-checkbox {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 18px !important;
+    margin: 0 !important;
+    padding-left: 28px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--text) !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-checkbox > span {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 18px !important;
+    height: 18px !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    transition: background-color var(--transition-fast) !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-checkbox > input:checked ~ span { background: var(--accent) !important; border-color: var(--accent) !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-checkbox > span::after { border-color: var(--accent-ink) !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login a.m-link,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login #m_login_forget_password {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--text) !important;
+    text-decoration: none !important;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat !important;
+    padding-bottom: 2px !important;
+    transition: color var(--transition-fast), background-size var(--transition-base) var(--ease-out) !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login a.m-link::after { content: none !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login a.m-link:hover { color: var(--accent) !important; }
+
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-form__actions,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__form-action {
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    display: flex !important;
+    gap: 12px !important;
+    animation: ff-login-rise 600ms 300ms var(--ease-out) both;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .btn,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login #m_login_signin_submit {
+    flex: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 52px !important;
+    padding: 0 24px !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: 0 !important;
+    background: var(--accent) !important;
+    color: var(--accent-ink) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    box-shadow: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: background-color var(--transition-fast), transform 120ms var(--ease-out) !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .btn:hover { background: var(--accent-hover) !important; border-color: var(--accent-hover) !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .btn:active { transform: translateY(1px) !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .btn > span { display: inline-flex !important; align-items: center !important; gap: 10px !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .btn > span > span { padding: 0 !important; display: inline !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .btn i { font-size: 18px !important; display: inline-block !important; line-height: 1 !important; }
+/* Secondary button in the "forgot password" view */
+html.ff-enabled:not(#ffx):not(#ffy) .m-login #m_login_forget_password_cancel {
+    background: transparent !important;
+    color: var(--text) !important;
+    border-color: var(--border-strong) !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login #m_login_forget_password_cancel:hover { background: var(--surface-hover) !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__forget-password .m-login__form { margin-top: 0 !important; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__forget-password .input-group { margin: 0 0 20px !important; }
+
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .alert,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-alert {
+    border: 0 !important;
+    border-left: 3px solid var(--danger) !important;
+    border-radius: 0 !important;
+    background: var(--danger-soft) !important;
+    color: var(--text) !important;
+    font-size: 13.5px !important;
+    padding: 12px 14px !important;
+    margin: 0 0 20px !important;
+}
+
+.ff-login-foot {
+    margin-top: auto;
+    padding: 20px 64px 28px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-subtle);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+.ff-login-foot b { color: var(--text); font-weight: 700; }
+
+/* ── Blue panel ─────────────────────────────────────────────────────────── */
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__content {
+    --panel: #002FA7;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 48px 64px 56px !important;
+    background: var(--panel) !important;
+    background-image: linear-gradient(to right, rgb(255 255 255 / 0.10) 1px, transparent 1px) !important;
+    background-size: calc(100% / 12) 100% !important;
+    background-attachment: scroll !important;
+    color: #FFFFFF !important;
+    overflow: hidden !important;
+    animation: ff-login-wipe 900ms var(--ease-out) both;
+}
+html.ff-dark.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__content { --panel: #001A5E; }
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__content > .m-grid__item--middle {
+    align-self: stretch !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__welcome,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login.m-login--1 .m-login__content .m-login__welcome {
+    font-family: var(--font-figures) !important;
+    font-stretch: var(--stretch-figures) !important;
+    font-size: clamp(52px, 7.2vw, 128px) !important;
+    font-weight: 700 !important;
+    line-height: 0.92 !important;
+    letter-spacing: -0.025em !important;
+    text-align: left !important;
+    color: #FFFFFF !important;
+    max-width: 10ch !important;
+    margin: 0 0 28px !important;
+    animation: ff-login-rise 800ms 260ms var(--ease-out) both;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__msg,
+html.ff-enabled:not(#ffx):not(#ffy) .m-login.m-login--1 .m-login__content .m-login__msg {
+    font-family: var(--font-sans) !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    color: rgb(255 255 255 / 0.78) !important;
+    max-width: 44ch !important;
+    margin: 0 !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgb(255 255 255 / 0.35) !important;
+    animation: ff-login-rise 800ms 360ms var(--ease-out) both;
+}
+html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__msg a {
+    color: #FFFFFF !important;
+    font-size: inherit !important;
+    font-weight: 600 !important;
+    padding-left: 4px !important;
+    text-underline-offset: 3px !important;
+}
+
+/* Today's date — the one big numeral on the page */
+.ff-login-date {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    color: #FFFFFF;
+}
+.ff-login-date .ff-ld-day {
+    font-family: var(--font-figures);
+    font-stretch: 62%;
+    font-size: clamp(96px, 13vw, 220px);
+    font-weight: 600;
+    line-height: 0.78;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    animation: ff-login-rise 900ms 180ms var(--ease-out) both;
+}
+.ff-login-date .ff-ld-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    animation: ff-login-rise 900ms 260ms var(--ease-out) both;
+}
+.ff-login-date .ff-ld-meta span + span { color: rgb(255 255 255 / 0.7); font-weight: 500; }
+
+/* Theme switch: a square on the blue panel */
+html .ff-login-theme-switch,
+html.ff-enabled:not(#ffx):not(#ffy) .ff-login-theme-switch,
+html.ff-dark .ff-login-theme-switch {
+    position: fixed !important;
+    top: 24px !important;
+    right: 24px !important;
+    left: auto !important;
+    z-index: 50 !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 0 !important;
+    border: 1px solid rgb(255 255 255 / 0.45) !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: background-color var(--transition-fast), transform 300ms var(--ease-out) !important;
+}
+html .ff-login-theme-switch:hover { background: rgb(255 255 255 / 0.12) !important; transform: rotate(-12deg) !important; }
+html .ff-login-theme-switch svg { width: 18px !important; height: 18px !important; }
+
+@keyframes ff-login-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ff-login-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+
+/* ── Narrow screens: panel on top, form below ───────────────────────────── */
+@media (max-width: 992px) {
+    html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__aside { width: 100% !important; }
+    html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__wrapper { padding: 36px 28px 24px !important; max-width: 520px !important; margin: 0 auto !important; }
+    html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__logo { margin-bottom: 40px !important; }
+    html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__content { padding: 28px !important; min-height: 260px !important; gap: 28px !important; }
+    html.ff-enabled:not(#ffx):not(#ffy) .m-login .m-login__welcome { font-size: 48px !important; }
+    .ff-login-date .ff-ld-day { font-size: 88px; }
+    .ff-login-foot { padding: 18px 28px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.ff-enabled .m-login *, html.ff-enabled .m-login { animation: none !important; }
+}

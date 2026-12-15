@@ -1,0 +1,120 @@
+{
+  "manifest_version": 3,
+  "name": "Inflex",
+  "version": "4.0.0",
+  "minimum_chrome_version": "109",
+  "description": "FAST-NUCES Flex portal enhancement with dark mode, live CGPA calculator, attendance tracker & grade alerts. Unofficial. Not affiliated with or endorsed by FAST-NUCES.",
+  "homepage_url": "https://github.com/Sachal2508/Inflex",
+  "permissions": [
+    "storage",
+    "identity",
+    "alarms",
+    "offscreen",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://flexstudent.nu.edu.pk/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Inflex Settings",
+    "default_icon": {
+      "16": "assets/icons/inflex-icon-16.png",
+      "32": "assets/icons/inflex-icon-32.png",
+      "48": "assets/icons/inflex-icon-48.png",
+      "128": "assets/icons/inflex-icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://flexstudent.nu.edu.pk/*"
+      ],
+      "exclude_matches": [
+        "https://flexstudent.nu.edu.pk/cdn-cgi/*"
+      ],
+      "css": [
+        "src/content/design-tokens.css",
+        "src/content/typography.css",
+        "src/content/primitives.css",
+        "src/content/global-shell.css",
+        "src/content/command-palette.css",
+        "src/content/styleguide.css",
+        "src/content/styles.css",
+        "src/content/study-tools.css",
+        "src/content/theme-shell.css",
+        "src/content/theme-marks.css",
+        "src/content/theme-transcript.css",
+        "src/content/attendance-enhanced.css",
+        "src/content/home-dashboard.css",
+        "src/content/theme-overlays.css",
+        "src/content/theme-swiss.css",
+        "src/content/theme-login.css",
+        "src/content/motion.css"
+      ],
+      "js": [
+        "src/content/ff-preload.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://flexstudent.nu.edu.pk/*"
+      ],
+      "exclude_matches": [
+        "https://flexstudent.nu.edu.pk/cdn-cgi/*"
+      ],
+      "js": [
+        "src/shared/config.js",
+        "src/content/ff-observer.js",
+        "src/content/ff-attendance.js",
+        "src/content/home-dashboard.js",
+        "src/content/runMarks.js",
+        "src/content/runTranscript.js",
+        "src/content/ff-transcript-letter.js",
+        "src/content/sidebar-organizer.js",
+        "src/content/command-palette.js",
+        "src/content/styleguide.js",
+        "src/content/ff-relative.js",
+        "src/content/ff-quips.js",
+        "src/content/content.js",
+        "src/offscreen/ff-pdf.js",
+        "src/content/ff-fast-timetable.js",
+        "src/content/ff-share.js",
+        "src/content/study-tools.js",
+        "src/content/ff-feedback.js",
+        "src/content/ff-motion.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "assets/icons/inflex-icon-16.png",
+    "32": "assets/icons/inflex-icon-32.png",
+    "48": "assets/icons/inflex-icon-48.png",
+    "128": "assets/icons/inflex-icon-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/fonts/*",
+        "assets/data/ff-letter-messages.json",
+        "assets/icons/inflex-logo-dark.svg",
+        "assets/icons/inflex-logo-light.svg",
+        "assets/icons/inflex-icon-small.svg",
+        "sample-timetable.xlsx",
+        "sample-timetable.csv",
+        "src/content/recaptcha-themer.js",
+        "assets/icons/inflex-mark.svg",
+        "assets/icons/inflex-mark-dark.svg",
+        "assets/icons/inflex-icon-bold.svg"
+      ],
+      "matches": [
+        "https://flexstudent.nu.edu.pk/*"
+      ]
+    }
+  ]
+}

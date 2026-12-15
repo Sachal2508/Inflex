@@ -1,0 +1,23 @@
+{
+  "name": "inflex",
+  "version": "4.0.0",
+  "description": "FAST-NUCES Flex portal enhancement with dark mode, live CGPA calculator, attendance tracker & grade alerts",
+  "author": "Muhammad Sachal <sachalkool@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sachal2508/Inflex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sachal2508/Inflex/issues"
+  },
+  "homepage": "https://github.com/Sachal2508/Inflex",
+  "private": true,
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.js",
+    "pack": "node scripts/pack.js",
+    "test": "node tests/run.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.1"
+  }
+}

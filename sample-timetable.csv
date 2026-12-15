@@ -1,0 +1,26 @@
+Day,Start Time,End Time,Course Code,Course Title,Room,Section,Teacher
+Monday,08:30,09:50,CS1001,Programming Fundamentals,A-101,A,Dr. Ahmed Khan
+Monday,10:00,11:20,MT1001,Calculus and Analytical Geometry,B-201,A,Dr. Sana Malik
+Monday,11:30,12:50,SS1001,Islamic Studies,C-301,A,Mr. Usman Tariq
+Monday,14:00,15:20,CS1003,Data Structures,A-201,A,Dr. Hira Nadeem
+Monday,15:30,16:50,MT1002,Linear Algebra,B-203,A,Dr. Bilal Aslam
+Tuesday,08:30,09:50,CS1002,Object Oriented Programming,A-102,A,Dr. Faisal Raza
+Tuesday,10:00,11:20,EE1001,Digital Logic Design,Lab-1,A,Engr. Ayesha Noor
+Tuesday,11:30,12:50,HU1001,Communication Skills,B-202,A,Ms. Zara Sheikh
+Tuesday,14:00,15:20,CS1004,Database Systems,A-202,A,Dr. Kamran Ali
+Tuesday,15:30,16:50,CS1004,Database Systems Lab,Lab-2,A,Ms. Nimra Javed
+Wednesday,08:30,09:50,CS1001,Programming Fundamentals,A-101,A,Dr. Ahmed Khan
+Wednesday,10:00,11:20,MT1001,Calculus and Analytical Geometry,B-201,A,Dr. Sana Malik
+Wednesday,11:30,12:50,SS1001,Islamic Studies,C-301,A,Mr. Usman Tariq
+Wednesday,14:00,15:20,CS1003,Data Structures,A-201,A,Dr. Hira Nadeem
+Wednesday,15:30,16:50,MT1002,Linear Algebra,B-203,A,Dr. Bilal Aslam
+Thursday,08:30,09:50,CS1002,Object Oriented Programming,A-102,A,Dr. Faisal Raza
+Thursday,10:00,11:20,EE1001,Digital Logic Design,Lab-1,A,Engr. Ayesha Noor
+Thursday,11:30,12:50,HU1001,Communication Skills,B-202,A,Ms. Zara Sheikh
+Thursday,14:00,15:20,CS1004,Database Systems,A-202,A,Dr. Kamran Ali
+Thursday,15:30,16:50,CS1004,Database Systems Lab,Lab-2,A,Ms. Nimra Javed
+Friday,08:30,09:50,CS1001,Programming Fundamentals,A-101,A,Dr. Ahmed Khan
+Friday,10:00,11:20,MT1001,Calculus and Analytical Geometry,B-201,A,Dr. Sana Malik
+Friday,11:30,12:50,SS1001,Islamic Studies,C-301,A,Mr. Usman Tariq
+Saturday,09:00,10:20,CS2001,Artificial Intelligence,A-301,A,Dr. Saad Hussain
+Saturday,10:30,11:50,SE2001,Software Engineering,B-301,A,Dr. Mahnoor Iqbal

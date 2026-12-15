@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inflex has been removed</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="assets/inflex-mark.svg">
+    <link rel="stylesheet" href="assets/pages.css">
+    <style>
+        main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; padding: 50px 0 20px; }
+        h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.05; font-weight: 800; }
+        .lede { font-size: 18px; color: var(--muted); margin: 18px 0 26px; max-width: 30em; }
+        .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+        .reasons { margin-top: 30px; }
+        .reasons p { margin: 0 0 10px; font-weight: 700; }
+        .reason-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .reason-list a {
+            text-decoration: none; font-size: 14px; font-weight: 600;
+            padding: 8px 12px; border-radius: 0; border: 1px solid var(--border-strong); background: var(--card);
+        }
+        .reason-list a:hover { border-color: var(--text); background: var(--mark-soft); }
+
+        /* the "receipt" */
+        .slip { position: relative; padding: 26px 26px 22px; border: 1px solid var(--border-strong); border-radius: 0; background: var(--card);   }
+        .slip h2 { font-size: 20px; margin-bottom: 22px; padding-right: 90px; }
+        .slip dl { margin: 0; }
+        .slip .line { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 14.5px; }
+        .slip .line:last-of-type { border-bottom: 0; }
+        .slip dt { color: var(--muted); }
+        .slip dd { margin: 0; font-weight: 700; text-align: right; }
+        .slip .total { margin-top: 10px; padding-top: 12px; border-top: 4px double var(--text); display: flex; justify-content: space-between; font-family: inherit; font-weight: 700; font-size: 17px; }
+        .stamp-x { position: absolute; right: 20px; top: 12px; width: 74px; height: 74px;  border: 2px solid var(--red); color: var(--red); display: grid; place-content: center; text-align: center; font-weight: 800; font-size: 10px; letter-spacing: 0.1em; opacity: 0.85; }
+        .stamp-x b { font-family: inherit; font-size: 17px; letter-spacing: 0; }
+        @media (max-width: 860px) { main { grid-template-columns: 1fr; } .slip { transform: none; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="nav">
+            <img id="logo" src="assets/inflex-logo-light.svg" alt="Inflex">
+            <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+        </nav>
+        <main>
+            <div>
+                <p class="eyebrow">Inflex was removed</p>
+                <h1>Flex is back to <span class="swipe">factory settings</span>.</h1>
+                <p class="lede">Thanks for giving Inflex a try. If something annoyed you or broke, one line from you helps me fix it for everyone else.</p>
+                <div class="cta">
+                    <a class="btn btn-ink" id="feedback" href="https://github.com/Sachal2508/Inflex/issues/new?title=Uninstall%20feedback" target="_blank" rel="noopener">Tell me what went wrong</a>
+                    <a class="btn btn-line" href="https://github.com/Sachal2508/Inflex" target="_blank" rel="noopener">Reinstall Inflex</a>
+                </div>
+                <div class="reasons">
+                    <p>Quick reason? Pick one:</p>
+                    <div class="reason-list">
+                        <a target="_blank" rel="noopener" href="https://github.com/Sachal2508/Inflex/issues/new?title=Uninstall%3A%20something%20broke">Something broke</a>
+                        <a target="_blank" rel="noopener" href="https://github.com/Sachal2508/Inflex/issues/new?title=Uninstall%3A%20numbers%20looked%20wrong">Numbers looked wrong</a>
+                        <a target="_blank" rel="noopener" href="https://github.com/Sachal2508/Inflex/issues/new?title=Uninstall%3A%20prefer%20the%20original%20portal">Prefer the original portal</a>
+                        <a target="_blank" rel="noopener" href="https://github.com/Sachal2508/Inflex/issues/new?title=Uninstall%3A%20semester%20is%20over">Semester is over</a>
+                    </div>
+                </div>
+            </div>
+            <aside class="slip" aria-label="What happened to your data">
+                <h2>What was cleared</h2>
+                <dl>
+                    <div class="line"><dt>Marks & attendance summaries</dt><dd>Deleted</dd></div>
+                    <div class="line"><dt>GPA planner choices</dt><dd>Deleted</dd></div>
+                    <div class="line"><dt>Timetable & deadlines</dt><dd>Deleted</dd></div>
+                    <div class="line"><dt>Analytics or tracking</dt><dd>Never had any</dd></div>
+                </dl>
+                <div class="total"><span>Left behind</span><span>Nothing</span></div>
+                <div class="stamp-x" aria-hidden="true"><b>✕</b>CLEARED</div>
+            </aside>
+        </main>
+        <footer class="foot">
+            <span><b style="color:var(--text)">Inflex</b> by Muhammad Sachal · Unofficial, not affiliated with FAST-NUCES</span>
+            <span><a href="https://github.com/Sachal2508/Inflex/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></span>
+        </footer>
+    </div>
+    <script src="assets/pages.js"></script>
+</body>
+</html>

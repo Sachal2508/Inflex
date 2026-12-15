@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Inflex</title>
+    <link rel="icon" href="../../assets/icons/inflex-icon-32.png">
+    <link rel="stylesheet" href="pages.css">
+    <style>
+        .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 40px 0 30px; }
+        .hero h1 { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.02; font-weight: 800; }
+        .lede { font-size: 18px; color: var(--muted); margin: 18px 0 28px; max-width: 30em; }
+        .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+        .pin { margin-top: 16px; font-size: 13.5px; color: var(--subtle); display: flex; align-items: center; gap: 8px; }
+        .pin kbd { font: 700 11px 'Archivo', sans-serif; padding: 2px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 0; background: var(--card); color: var(--muted); }
+
+        /* preview: a slice of the real Marks page */
+        .preview { position: relative; padding: 22px 24px 20px; border: 1px solid var(--border-strong);  border-radius: 0; background: var(--card); }
+        .pv-code { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--subtle); }
+        .pv-title { font-family: inherit; font-weight: 700; font-size: 21px; margin: 2px 0 12px; }
+        .pv-score { display: flex; align-items: center; gap: 18px; }
+        .pv-pct { font-family: inherit; font-size: 54px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+        .stamp { width: 74px; height: 74px;  background: var(--teal); color: var(--ink-text) !important; border: 0; color: var(--teal); display: grid; place-content: center; text-align: center; animation: stamp 600ms 400ms cubic-bezier(.34,1.4,.64,1) both; }
+        .stamp b { font-family: inherit; font-size: 26px; line-height: 1; }
+        .stamp small { font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; }
+        @keyframes stamp { from { opacity: 0; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+        .ruler { position: relative; height: 14px; margin: 34px 0 30px; border-radius: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), color-mix(in srgb, var(--text) 10%, transparent) calc(10% - 1px) 10%), var(--sunken); box-shadow: inset 0 0 0 1px var(--border); }
+        .ruler .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--text); border-radius: 0 0 0 3px; animation: fill 1100ms 200ms cubic-bezier(.22,1,.36,1) forwards; }
+        @keyframes fill { to { width: 79%; } }
+        .ruler .me { position: absolute; top: -24px; left: 79%; transform: translateX(-50%); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 0; background: var(--text); color: var(--bg); }
+        .ruler .avg { position: absolute; top: -6px; bottom: -6px; left: 64%; border-left: 2px dashed var(--muted); }
+        .ruler .cuts { position: absolute; top: 20px; left: 0; right: 0; font-size: 10px; font-weight: 700; color: var(--subtle); }
+        .ruler .cuts span { position: absolute; transform: translateX(-50%); }
+        .ruler .cuts .on { background: var(--mark); color: var(--ink-text); padding: 0 3px; border-radius: 0; }
+        .aim { padding: 10px 12px; border: 0; border-left: 3px solid var(--ink); border-radius: 0; background: var(--mark-soft); font-size: 13.5px; font-weight: 600; }
+        .aim b { border: 1px solid var(--border-strong); border-radius: 0; padding: 1px 6px; margin: 0 4px; background: var(--card); }
+
+        /* what you get */
+        .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+        .feat { padding: 20px 20px 22px; }
+        .feat h3 { font-size: 19px; margin: 12px 0 6px; }
+        .feat p { margin: 0; font-size: 14.5px; color: var(--muted); }
+        .feat .demo { height: 64px; border-radius: 0; background: var(--surface); border: 1px solid var(--border); padding: 10px 12px; display: flex; align-items: center; gap: 8px; overflow: hidden; }
+        .blocks span { width: 18px; height: 14px; border-radius: 0; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--border); display: inline-block; }
+        .blocks span.u { background: var(--teal); box-shadow: none; }
+        .blocks span.w { box-shadow: inset 0 0 0 1px var(--amber); }
+        .note-demo { flex-direction: column; align-items: flex-start !important; justify-content: center; gap: 4px !important; font-size: 12.5px; }
+        .note-demo .p { color: var(--green); font-weight: 700; }
+        .note-demo .a { color: var(--red); font-weight: 700; }
+        .chips { gap: 6px !important; }
+        .chips span { font-size: 12px; font-weight: 800; padding: 6px 8px; border-radius: 0; border: 1px solid var(--border); border-left: 3px solid var(--g); background: var(--card); }
+
+        .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+        .step { padding: 18px 20px 20px; position: relative; }
+        .step::before { counter-increment: s; content: counter(s); position: absolute; top: -14px; left: 18px; width: 28px; height: 28px; background: var(--ink); color: var(--ink-text); font-weight: 800; display: grid; place-items: center; font-size: 14px; border: 2px solid var(--bg); }
+        .step h3 { font-size: 17px; margin: 6px 0 4px; }
+        .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+        .privacy { margin-top: 34px; padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+        .privacy svg { width: 34px; height: 34px; }
+        .privacy h3 { font-size: 20px; margin-bottom: 6px; }
+        .privacy ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+        .privacy li { margin: 4px 0; }
+        section > h2 { font-size: 30px; margin-top: 54px; }
+
+        @media (max-width: 860px) {
+            .hero, .grid3, .steps { grid-template-columns: 1fr; }
+            .hero { gap: 34px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="nav">
+            <img id="logo" src="../../assets/icons/inflex-logo-light.svg" alt="Inflex">
+            <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+        </nav>
+
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Installed · v<span id="ver">4.0</span></p>
+                <h1>Flex, <span class="swipe">finally</span> readable.</h1>
+                <p class="lede">Inflex redesigns the FAST Flex portal and adds what it never had: a grade for every course, a target-grade sentence, attendance that talks back, a GPA planner and a home page about you.</p>
+                <div class="cta">
+                    <a class="btn btn-ink" href="https://flexstudent.nu.edu.pk/" target="_blank" rel="noopener">Open Flex
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    <a class="btn btn-line" href="#how">How it works</a>
+                </div>
+                <p class="pin">Tip: pin Inflex from the <kbd>🧩</kbd> menu so its settings are one click away.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+                <div class="pv-code">CS2009</div>
+                <div class="pv-title">Design and Analysis of Algorithms</div>
+                <div class="pv-score"><span class="pv-pct">79.02%</span><span class="stamp"><b>B+</b><small>3.33 GPA</small></span></div>
+                <div class="ruler">
+                    <span class="fill"></span><span class="avg"></span><span class="me">▼ 79.0%</span>
+                    <div class="cuts"><span style="left:62%">C</span><span style="left:66%">C+</span><span style="left:70%">B−</span><span style="left:74%">B</span><span class="on" style="left:78%">B+</span><span style="left:82%">A−</span><span style="left:86%">A</span><span style="left:90%">A+</span></div>
+                </div>
+                <div class="aim">Aim for <b>A−</b> You need 82.7% on the 67.5% still to come</div>
+            </div>
+        </header>
+
+        <section>
+            <h2>What changes on Flex</h2>
+            <div class="grid3">
+                <article class="card feat">
+                    <div class="demo blocks"><span class="u"></span><span class="u"></span><span class="u"></span><span></span><span></span><span></span><span class="w"></span><span class="w"></span><span class="w"></span></div>
+                    <h3>Attendance you can plan with</h3>
+                    <p>Your percentage, the 80% line, and one block per allowed off-hour, so you always know what is left.</p>
+                </article>
+                <article class="card feat">
+                    <div class="demo note-demo"><span class="p">Present · Streak: 5. Do not break the chain.</span><span class="a">Absent · 2 offs back to back. Time to reset.</span></div>
+                    <h3>A note on every lecture</h3>
+                    <p>Each present and absent gets its own line: first class, comebacks, streaks, and the exact lecture that crossed a limit.</p>
+                </article>
+                <article class="card feat">
+                    <div class="demo chips"><span style="--g:var(--teal)">CS2009 B+</span><span style="--g:var(--green)">CS3005 A−</span><span style="--g:var(--amber)">CL3001 C+</span></div>
+                    <h3>Every course at a glance</h3>
+                    <p>Course tabs carry your grade and progress; Home pulls CGPA, standings, attendance, classes and deadlines together.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="how">
+            <h2>Three visits and you're set</h2>
+            <div class="steps">
+                <div class="card step"><h3>Sign in to Flex</h3><p>As usual, on flexstudent.nu.edu.pk. Inflex switches on by itself.</p></div>
+                <div class="card step"><h3>Open Transcript, Marks, Attendance</h3><p>Once each. Inflex reads them on your device so Home and the GPA planner have real numbers.</p></div>
+                <div class="card step"><h3>Make it yours</h3><p>Light or dark from the top bar, Study Tools with <b>Alt + T</b>, search everything with <b>Ctrl + K</b>.</p></div>
+            </div>
+        </section>
+
+        <section class="card privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div>
+                <h3>Your data stays in your browser</h3>
+                <ul>
+                    <li>Marks, attendance and transcript summaries live in your browser's extension storage (and Chrome Sync, if you use it) — never on an Inflex server.</li>
+                    <li>Inflex never reads or stores your Flex password.</li>
+                    <li>No analytics, no trackers. The only optional exception is email grade alerts, which you switch on yourself.</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="foot">
+            <span><b style="color:var(--text)">Inflex</b> by Muhammad Sachal · Unofficial, not affiliated with FAST-NUCES</span>
+            <span><a href="https://github.com/Sachal2508/Inflex" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/Sachal2508/Inflex/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></span>
+        </footer>
+    </div>
+    <script src="pages.js"></script>
+</body>
+</html>

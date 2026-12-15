@@ -1,0 +1,565 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Inflex Global Shell — Sidebar + Topbar + Navigation
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Sidebar Container ───────────────────────────────────────────────────── */
+
+html.ff-enabled #m_aside_left {
+    background: var(--surface) !important;
+    border-right: 1px solid var(--border) !important;
+    box-shadow: none !important;
+}
+
+html.ff-enabled .m-aside-menu {
+    background-color: transparent !important;
+}
+
+/* ── Sidebar Navigation List ─────────────────────────────────────────────── */
+
+html.ff-enabled .m-menu__nav {
+    padding: var(--space-2) 0 !important;
+}
+
+/* Section grouping (add via JS) */
+.ff-nav-section {
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+}
+
+.ff-nav-section:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.ff-nav-section-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wider);
+    color: var(--text-subtle);
+    padding: 0 var(--space-4);
+    margin-bottom: var(--space-2);
+}
+
+/* ── Menu Items (Icon-left + Label) ──────────────────────────────────────── */
+
+html.ff-enabled #m_aside_left .m-menu__item,
+html.ff-enabled #m_aside_left .m-menu__item:hover,
+html.ff-enabled #m_aside_left .m-menu__item--active,
+html.ff-enabled #m_aside_left .m-menu__item--open {
+    margin: 0 !important;
+    padding: 0 var(--space-2) !important;
+    position: relative !important;
+    background: transparent !important;
+}
+
+html.ff-enabled #m_aside_left .m-menu__item > .m-menu__link {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--space-3) !important;
+    padding: var(--space-2) var(--space-3) !important;
+    border-radius: var(--radius-md) !important;
+    transition: all var(--transition-fast) var(--ease-out) !important;
+    background-color: transparent !important;
+    overflow: hidden !important;
+    width: auto !important;
+    text-decoration: none !important;
+}
+
+/* Icon positioning */
+html.ff-enabled #m_aside_left .m-menu__link-icon {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--text-muted) !important;
+    transition: color var(--transition-fast) var(--ease-out) !important;
+}
+
+/* Label text */
+html.ff-enabled #m_aside_left .m-menu__link-text {
+    font-family: var(--font-sans) !important;
+    font-size: var(--text-sm) !important;
+    font-weight: 500 !important;
+    color: var(--text) !important;
+    transition: color var(--transition-fast) var(--ease-out) !important;
+}
+
+/* ── Hover State ─────────────────────────────────────────────────────────── */
+
+html.ff-enabled #m_aside_left .m-menu__item > .m-menu__link:hover {
+    background-color: var(--surface) !important;
+}
+
+html.ff-enabled #m_aside_left .m-menu__item > .m-menu__link:hover .m-menu__link-icon {
+    color: var(--text) !important;
+}
+
+html.ff-enabled #m_aside_left .m-menu__item > .m-menu__link:hover .m-menu__link-text {
+    color: var(--text) !important;
+}
+
+/* ── Active State (Clean left accent bar) ────────────────────────────────── */
+
+html.ff-enabled #m_aside_left .m-aside-menu .m-menu__nav > .m-menu__item--active > .m-menu__link,
+html.ff-enabled #m_aside_left .m-aside-menu .m-menu__nav > .m-menu__item--open > .m-menu__link {
+    background-color: var(--accent-soft) !important;
+    box-shadow: none !important;
+}
+
+/* Left accent bar */
+html.ff-enabled #m_aside_left .m-aside-menu .m-menu__nav > .m-menu__item--active > .m-menu__link::before,
+html.ff-enabled #m_aside_left .m-aside-menu .m-menu__nav > .m-menu__item--open > .m-menu__link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 60%;
+    width: 3px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--accent);
+}
+
+html.ff-enabled #m_aside_left .m-menu__item--active > .m-menu__link .m-menu__link-icon,
+html.ff-enabled #m_aside_left .m-menu__item--open > .m-menu__link .m-menu__link-icon {
+    color: var(--accent) !important;
+}
+
+html.ff-enabled #m_aside_left .m-menu__item--active > .m-menu__link .m-menu__link-text,
+html.ff-enabled #m_aside_left .m-menu__item--open > .m-menu__link .m-menu__link-text {
+    color: var(--accent) !important;
+    font-weight: 600 !important;
+}
+
+/* Remove old triangle indicator */
+html.ff-enabled .m-menu__item--active::after,
+html.ff-enabled .m-menu__item--open::after {
+    display: none !important;
+}
+
+/* ── Sidebar Badges (notification dots, counts) ──────────────────────────── */
+
+.ff-nav-badge {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-3);
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 var(--space-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--danger);
+    color: white;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+}
+
+.ff-nav-dot {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-3);
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+/* ── Sidebar Scrollbar ───────────────────────────────────────────────────── */
+
+html.ff-enabled #m_aside_left .mCSB_scrollTools {
+    width: 4px !important;
+    right: 2px !important;
+    opacity: 0 !important;
+    transition: opacity var(--transition-fast) var(--ease-out) !important;
+    z-index: 20 !important;
+}
+
+html.ff-enabled #m_aside_left:hover .mCSB_scrollTools,
+html.ff-enabled #m_aside_left .mCSB_scrollTools:hover,
+html.ff-enabled #m_aside_left .mCSB_scrollTools.mCSB_scrollTools_onDrag {
+    opacity: 1 !important;
+}
+
+html.ff-enabled #m_aside_left .mCS-minimal-dark.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar {
+    width: 3px !important;
+    margin: 0 auto !important;
+    border-radius: var(--radius-full) !important;
+    background-color: var(--border-hover) !important;
+}
+
+html.ff-enabled #m_aside_left .mCS-minimal-dark.mCSB_scrollTools .mCSB_dragger:active .mCSB_dragger_bar,
+html.ff-enabled #m_aside_left .mCS-minimal-dark.mCSB_scrollTools .mCSB_dragger:hover .mCSB_dragger_bar {
+    background-color: var(--accent) !important;
+}
+
+/* ── Sidebar Toggle Button ───────────────────────────────────────────────── */
+
+#ff-sidebar-toggle {
+    position: fixed;
+    top: 50%;
+    left: var(--ff-sidebar-width, 230px);
+    transform: translateY(-50%) translateX(-50%);
+    z-index: var(--z-fixed);
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-out);
+    color: var(--text-muted);
+}
+
+#ff-sidebar-toggle:hover {
+    background: var(--surface);
+    border-color: var(--border-hover);
+    color: var(--text);
+    box-shadow: var(--shadow-md);
+}
+
+#ff-sidebar-toggle svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--transition-fast) var(--ease-out);
+}
+
+html.ff-sidebar-collapsed #ff-sidebar-toggle svg {
+    transform: rotate(180deg);
+}
+
+/* ── Sidebar Collapse Behavior ───────────────────────────────────────────── */
+
+@media (min-width: 1025px) {
+    html.ff-enabled.ff-sidebar-animating .m-body,
+    html.ff-enabled.ff-sidebar-animating #m_aside_left,
+    html.ff-enabled.ff-sidebar-animating .m-wrapper,
+    html.ff-enabled.ff-sidebar-animating .m-footer,
+    html.ff-enabled.ff-sidebar-animating #ff-sidebar-toggle {
+        transition: all 220ms var(--ease-out) !important;
+    }
+
+    html.ff-enabled.ff-sidebar-collapsed.ff-sidebar-fixed-mode #m_aside_left {
+        transform: translateX(calc(-100% - 2px)) !important;
+        box-shadow: none !important;
+    }
+
+    html.ff-enabled.ff-sidebar-collapsed.ff-sidebar-fixed-mode .m-body,
+    html.ff-enabled.ff-sidebar-collapsed.ff-sidebar-fixed-mode .m-wrapper {
+        padding-left: 0 !important;
+    }
+
+    html.ff-enabled.ff-sidebar-collapsed.ff-sidebar-fixed-mode .m-footer {
+        margin-left: 0 !important;
+    }
+
+    html.ff-enabled.ff-sidebar-collapsed #ff-sidebar-toggle {
+        left: 0;
+        transform: translateY(-50%) translateX(50%);
+    }
+}
+
+/* ── Mobile Sidebar ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+    html.ff-enabled #m_aside_left .m-menu__nav {
+        padding-top: calc(var(--space-12) + var(--space-2)) !important;
+    }
+
+    html.ff-enabled #m_aside_left_close_btn {
+        top: var(--space-3) !important;
+        right: var(--space-3) !important;
+        width: 2rem !important;
+        height: 2rem !important;
+        background: var(--surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: var(--radius-md) !important;
+        color: var(--text-muted) !important;
+    }
+
+    html.ff-enabled #m_aside_left_close_btn:hover {
+        background: var(--bg-elevated) !important;
+        color: var(--text) !important;
+    }
+
+    #ff-sidebar-toggle {
+        display: none;
+    }
+}
+
+/* ── Topbar ──────────────────────────────────────────────────────────────── */
+
+html.ff-enabled .m-header,
+html.ff-enabled #m_header {
+    background: var(--bg-elevated) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: none !important;
+}
+
+html.ff-enabled .m-topbar {
+    background: transparent !important;
+}
+
+/* ── Topbar Navigation (Right side controls) ─────────────────────────────── */
+
+#ff-topbar-controls {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--space-2) !important;
+    margin-right: var(--space-2) !important;
+}
+
+/* Inflex Toggle Switch */
+.ff-switch {
+    position: relative;
+    width: 2.75rem;
+    height: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-out);
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--space-1);
+}
+
+.ff-switch:hover {
+    border-color: var(--border-hover);
+}
+
+.ff-switch-thumb {
+    width: 1rem;
+    height: 1rem;
+    background: var(--text-subtle);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast) var(--ease-out);
+    transform: translateX(0);
+}
+
+.ff-switch-thumb img {
+    opacity: 0.6;
+    transition: opacity var(--transition-fast) var(--ease-out);
+}
+
+.ff-switch.on {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+}
+
+.ff-switch.on .ff-switch-thumb {
+    background: var(--accent);
+    transform: translateX(1.125rem);
+}
+
+.ff-switch.on .ff-switch-thumb img {
+    opacity: 1;
+}
+
+.ff-switch-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: var(--space-2);
+    user-select: none;
+}
+
+/* Theme Toggle Button */
+.ff-theme-switch {
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-out);
+}
+
+.ff-theme-switch:hover {
+    background: var(--surface);
+    border-color: var(--border-hover);
+    color: var(--text);
+}
+
+.ff-theme-icon {
+    width: 1rem;
+    height: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Login page theme toggle (floating) */
+#ff-login-theme-toggle {
+    position: fixed;
+    top: var(--space-6);
+    right: var(--space-6);
+    z-index: var(--z-fixed);
+}
+
+/* ── Page Header (Breadcrumbs + Title) ───────────────────────────────────── */
+
+.ff-page-header {
+    padding: var(--space-6) 0 var(--space-8);
+}
+
+.ff-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.ff-breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.ff-breadcrumb-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast) var(--ease-out);
+}
+
+.ff-breadcrumb-link:hover {
+    color: var(--text);
+}
+
+.ff-breadcrumb-separator {
+    color: var(--text-subtle);
+}
+
+.ff-page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    color: var(--text);
+    margin: 0 0 var(--space-2);
+}
+
+.ff-page-subtitle {
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ── Page Actions (Header right side) ────────────────────────────────────── */
+
+.ff-page-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-6);
+}
+
+.ff-page-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+}
+
+/* ── Loading States ──────────────────────────────────────────────────────── */
+
+.ff-page-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    gap: var(--space-4);
+}
+
+.ff-spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid var(--surface);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: ff-spin 0.8s linear infinite;
+}
+
+@keyframes ff-spin {
+    to { transform: rotate(360deg); }
+}
+
+.ff-loading-text {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* ── Page Transitions ────────────────────────────────────────────────────── */
+
+.ff-page-enter {
+    animation: ff-page-fade-in 300ms var(--ease-out);
+}
+
+@keyframes ff-page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-2));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Brand Logo Accessibility ────────────────────────────────────────────── */
+
+html.ff-enabled .m-brand__logo-wrapper {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+}
+
+/* ── Responsive Adjustments ──────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .ff-page-header {
+        padding: var(--space-4) 0 var(--space-6);
+    }
+
+    .ff-page-title {
+        font-size: var(--text-3xl);
+    }
+
+    .ff-page-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ff-page-actions {
+        width: 100%;
+    }
+}

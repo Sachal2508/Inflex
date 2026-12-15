@@ -1,0 +1,39 @@
+name = "inflex-notifier"
+main = "src/worker.js"
+compatibility_date = "2026-12-08"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+# To deploy this worker locally, you will run:
+# wrangler deploy
+
+# Before deploying, make sure to add your secrets to Cloudflare via the CLI:
+# wrangler secret put GOOGLE_CLIENT_ID        (your OAuth client ID)
+# wrangler secret put EXTENSION_ID            (your extension's ID from chrome://extensions)
+# wrangler secret put SENDER_EMAIL            (the sender verified in Brevo)
+# wrangler secret put GOOGLE_CLIENT_SECRET
+# (When prompted, paste your Google OAuth Web Application client secret)
+#
+# wrangler secret put BREVO_API_KEY
+# (When prompted, paste your primary Brevo transactional email API key)
+# Optional: wrangler secret put BREVO_API_KEY_2 / BREVO_API_KEY_3 for failover
+
+[[ratelimits]]
+name = "FLOOD_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 300
+  period = 60
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiterDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiterDO"]
